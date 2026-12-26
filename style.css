@@ -118,9 +118,14 @@ p {
   gap: 10px;
 }
 
-.button.off {
-  background: var(--card);
-  color: var(--muted);
+.button.secondary {
+  background: transparent;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  padding: 10px 26px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .contacts {

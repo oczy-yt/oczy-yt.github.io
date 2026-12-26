@@ -274,8 +274,8 @@
     <section id="contact">
       <h2>Contact</h2>
       <p>Want to work together? Send me a message.</p>
-      <!-- The number in the Discord link is the user ID. -->
-
+      <!-- The number in the Discord link is the user ID. The email button opens
+           a new Gmail message; the copy button is for other email apps. -->
       <div class="contacts">
         <a class="button with-icon" href="https://discord.com/users/1027986773919404092" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
@@ -283,13 +283,28 @@
           </svg>
           Discord: oczy_ot
         </a>
-        <a class="button" href="mailto:contaoczy@gmail.com">Email: contaoczy@gmail.com</a>
+        <a class="button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=contaoczy@gmail.com" target="_blank" rel="noopener">Email: contaoczy@gmail.com</a>
+        <button class="button secondary" type="button" id="copy-email" data-email="contaoczy@gmail.com" aria-live="polite">Copy email</button>
       </div>
     </section>
 
   </main>
 
   <footer>Portfolio Oczy</footer>
+
+  <script>
+    // Copies the address and confirms it on the button for two seconds.
+    const copyButton = document.getElementById('copy-email');
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(copyButton.dataset.email);
+        copyButton.textContent = 'Copied!';
+      } catch {
+        copyButton.textContent = 'Could not copy';
+      }
+      setTimeout(() => { copyButton.textContent = 'Copy email'; }, 2000);
+    });
+  </script>
 
 </body>
 </html>
