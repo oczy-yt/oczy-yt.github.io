@@ -291,6 +291,11 @@ a.player:hover .video::after {
   margin-top: 16px;
 }
 
+.category-text {
+  max-width: 620px;
+  margin: 24px auto 0;
+}
+
 .button[aria-current="page"] {
   background: var(--card);
   color: var(--text);
