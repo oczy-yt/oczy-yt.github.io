@@ -221,6 +221,84 @@ footer {
   border-top: 1px solid var(--card);
 }
 
+/* Video lists: covers that turn into players on click */
+section.list {
+  padding-top: 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px 16px;
+  margin-top: 16px;
+}
+
+.cards.vertical {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+.player {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.player .video {
+  display: block;
+  position: relative;
+}
+
+.player img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Play symbol over the cover */
+a.player .video::after {
+  content: "\25B6";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.65);
+}
+
+a.player:hover .video::after {
+  background: var(--accent);
+}
+
+.video-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.more {
+  margin: 32px 0 0;
+}
+
+.categories {
+  margin-top: 16px;
+}
+
+.button[aria-current="page"] {
+  background: var(--card);
+  color: var(--text);
+}
+
+.top nav a[aria-current="page"] {
+  color: var(--accent);
+}
+
 /* Phones */
 @media (max-width: 700px) {
   .hero {
