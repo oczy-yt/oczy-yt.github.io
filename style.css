@@ -28,6 +28,7 @@ body {
 .top {
   position: sticky;
   top: 0;
+  z-index: 10; /* keeps the video covers from scrolling over the menu */
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
